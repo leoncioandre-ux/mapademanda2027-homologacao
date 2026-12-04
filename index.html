@@ -155,6 +155,7 @@ table{width:100%;border-collapse:collapse;font-size:13px} .table{overflow:auto} 
 @media(prefers-reduced-motion:reduce){aside,.mobile-menu-backdrop{transition:none}}
 
 
+.public-info-notice{margin:0 0 13px;padding:10px 13px;border:1px solid #ead8b3;border-left:4px solid #d79a36;border-radius:8px;background:#fffaf0;color:#715426;font-size:11px;line-height:1.5}.public-info-notice strong{color:#5f4318}.donut{background:conic-gradient(#2185e6 calc(var(--occupied)*1%),#d5dde5 0)}
 /* Indicadores de classes e mapa territorial */
 .class-kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px}
 .class-analysis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
@@ -223,14 +224,14 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
 <div class="brand"><div class="brand-title">REDE MUNICIPAL</div><span>Secretaria Municipal de Educação</span></div>
 <nav>
 <button data-page="overview" class="active"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span>Visão Geral</button>
-<button data-page="school"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V5h14v16"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>Escolas</button>
+<button data-page="school"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V5h14v16"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>Unidades Escolares</button>
 <button data-page="classes"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h17"/><path d="M8 16v-5M13 16V8M18 16V3"/></svg></span>Indicadores de Classes</button>
-<button data-page="territoryMap"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 6.5 9 3l6 3 6-3v14.5L15 21l-6-3-6 3z"/><path d="M9 3v15M15 6v15"/><circle cx="12" cy="10" r="2"/></svg></span>Mapa Territorial de Classes</button>
-<button data-page="stage"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19V3"/></svg></span>Etapas de Ensino</button>
+<button data-page="territoryMap"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 6.5 9 3l6 3 6-3v14.5L15 21l-6-3-6 3z"/><path d="M9 3v15M15 6v15"/><circle cx="12" cy="10" r="2"/></svg></span>Mapa Territorial</button>
+<button data-page="stage"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19V3"/></svg></span>Matrículas por Etapa</button>
 <button data-page="region"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12A7 7 0 0 0 5 9c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>Regiões</button>
-<button data-page="period"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></span>Períodos</button>
+<button data-page="period"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></span>Matrículas por Período</button>
 <button data-page="fulltime"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M7 3 5 5M17 3l2 2"/></svg></span>Tempo Integral</button>
-<button data-page="vacancies"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5h16v14"/><path d="M8 9h8M8 13h5"/><path d="M15 17h5"/><path d="M17 14v6"/></svg></span>Vagas</button>
+<button data-page="vacancies"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5h16v14"/><path d="M8 9h8M8 13h5"/><path d="M15 17h5"/><path d="M17 14v6"/></svg></span>Vagas Registradas por Unidade</button>
 
 <button data-page="contacts"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M7 8h10M7 12h7M7 16h5"/></svg></span>Rede Física</button>
 <button data-page="about"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><path d="M12 7h.01"/></svg></span>Sobre</button>
@@ -258,6 +259,9 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
 <div class="filter" title="Separa os dados conforme o tipo de ensino registrado na base."><label for="ftipo">Tipo de Ensino</label><select id="ftipo" aria-label="Filtrar por tipo de ensino"><option value="">Todos</option></select><span class="filter-hint">Refine a consulta pelo tipo de ensino.</span></div>
 <button class="clear" id="clear" title="Remove todos os filtros selecionados" aria-label="Limpar todos os filtros">↺ <span>Limpar filtros</span></button>
 </div>
+<div class="public-info-notice" role="note">
+  <strong>Sobre as vagas registradas:</strong> os quantitativos são referenciais e refletem os registros disponíveis na base na data da última atualização. A disponibilidade pode mudar e deve ser confirmada com o Setor de Gerenciamento de Receitas da Educação antes de procurar a unidade escolar.
+</div>
 
 <section class="page active" id="overview">
 <div class="head"><h2>Visão Geral</h2><p class="muted">Panorama consolidado da rede.</p></div>
@@ -268,31 +272,30 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
   <div class="card"><h3>Alunos por Região</h3><div id="regions"></div></div>
 </div>
 <div class="card table" style="margin-top:10px"><h3>Resumo por Escola</h3>
-<table><thead><tr><th>Escola</th><th>Região</th><th>Alunos</th><th>Classes</th><th>Capacidade</th><th>Vagas Disponíveis</th><th>Ocupação</th></tr></thead>
+<table><thead><tr><th>Escola</th><th>Região</th><th>Alunos</th><th>Classes</th><th>Capacidade</th><th>Vagas registradas</th><th>Ocupação</th></tr></thead>
 <tbody id="overviewTable"></tbody></table></div>
 </section>
 
 <section class="page" id="school">
-<div class="head"><h2>Escolas</h2><p class="muted">Selecione uma escola para consultar os indicadores de matrícula, capacidade, turmas e vagas disponíveis da unidade.</p></div>
+<div class="head"><h2>Unidades Escolares</h2><p class="muted">Indicadores consolidados de matrícula, classes, capacidade e vagas registradas da unidade selecionada.</p></div>
 <div class="card" style="margin-bottom:10px">
-  <label style="font-size:12px;font-weight:bold;display:block;margin-bottom:6px">ESCOLA</label>
+  <label style="font-size:12px;font-weight:bold;display:block;margin-bottom:6px">UNIDADE ESCOLAR</label>
   <select id="schoolSelect" style="width:100%;padding:10px;border:1px solid #d7e0e8;border-radius:7px;background:white"></select>
 </div>
-<div class="school-summary-card"><h3 id="schoolSummaryTitle" class="visually-hidden">Selecione uma escola</h3><div id="schoolSummary" class="school-summary-content"></div></div>
+<div class="school-summary-card"><h3 id="schoolSummaryTitle" class="visually-hidden">Selecione uma unidade escolar</h3><div id="schoolSummary" class="school-summary-content"></div></div>
 <div class="kpis" id="schoolKpis"></div>
 <div class="school-charts">
   <div class="card"><h3>Alunos por Etapa</h3><div id="schoolStages"></div></div>
   <div class="card"><h3>Classes por Etapa</h3><div id="schoolClassesByStage"></div></div>
-  <div class="card"><h3>Vagas Disponíveis por Etapa</h3><div id="schoolVacanciesByStage"></div></div>
+  <div class="card"><h3>Vagas Registradas por Etapa</h3><div id="schoolVacanciesByStage"></div></div>
   <div class="card"><h3>Alunos por Período</h3><div id="schoolPeriods"></div></div>
 </div>
 <div class="card table" style="margin-top:10px">
-  <h3>Detalhamento das Classes</h3>
-  <input id="schoolSearch" placeholder="Buscar etapa, período, turma ou nº da classe..." aria-label="Buscar nas classes da escola selecionada" style="padding:8px;width:min(100%,360px);border:1px solid #d7e0e8;border-radius:7px;margin-bottom:10px">
-  <table><thead><tr><th>Etapa</th><th>Período</th><th>Turma</th><th>Nº Classe</th><th>Alunos</th><th>Capacidade</th><th>Vagas Disponíveis</th></tr></thead>
+  <h3>Indicadores agregados por Etapa e Período</h3>
+  <input id="schoolSearch" placeholder="Buscar etapa ou período..." aria-label="Buscar indicadores por etapa ou período" style="padding:8px;width:min(100%,360px);border:1px solid #d7e0e8;border-radius:7px;margin-bottom:10px">
+  <table><thead><tr><th>Etapa</th><th>Período</th><th>Classes</th><th>Alunos</th><th>Capacidade</th><th>Vagas registradas</th><th>Ocupação</th></tr></thead>
   <tbody id="schoolDetailTable"></tbody></table>
 </div>
-
 </section>
 
 <section class="page" id="classes">
@@ -307,7 +310,7 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
 <div class="card table">
   <h3>Distribuição de Classes por Escola, Etapa e Período</h3>
   <input id="classSearch" placeholder="Buscar escola, etapa ou período..." aria-label="Buscar na distribuição de classes" style="padding:8px;width:min(100%,360px);border:1px solid #d7e0e8;border-radius:7px;margin-bottom:10px">
-  <table><thead><tr><th>Escola</th><th>Região</th><th>Etapa</th><th>Período</th><th>Classes</th><th>Alunos</th><th>Capacidade</th><th>Vagas Disponíveis</th><th>Ocupação</th></tr></thead>
+  <table><thead><tr><th>Escola</th><th>Região</th><th>Etapa</th><th>Período</th><th>Classes</th><th>Alunos</th><th>Capacidade</th><th>Vagas registradas</th><th>Ocupação</th></tr></thead>
   <tbody id="classDistributionTable"></tbody></table>
 </div>
 </section>
@@ -329,11 +332,11 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
   </div>
 </div>
 <div class="card table" style="margin-top:10px"><h3>Escolas incluídas no mapa</h3>
-<table><thead><tr><th>Escola</th><th>Região</th><th>Classes</th><th>Alunos</th><th>Vagas Disponíveis</th></tr></thead><tbody id="mapSchoolTable"></tbody></table></div>
+<table><thead><tr><th>Escola</th><th>Região</th><th>Classes</th><th>Alunos</th><th>Vagas registradas</th></tr></thead><tbody id="mapSchoolTable"></tbody></table></div>
 </section>
 
 <section class="page" id="stage">
-<div class="head"><h2>Etapas de Ensino</h2><p class="muted">Análise consolidada da demanda por etapa de ensino.</p></div>
+<div class="head"><h2>Matrículas por Etapa</h2><p class="muted">Distribuição agregada dos alunos por etapa, região, período e unidade escolar.</p></div>
 
 <div class="kpis" id="stageKpis"></div>
 
@@ -345,7 +348,7 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
 
 <div class="card table" style="margin-top:10px">
   <h3>Distribuição por Escola</h3>
-  <table><thead><tr><th>Escola</th><th>Região</th><th>Manhã</th><th>Tarde</th><th>Integral</th><th>Classes</th><th>Alunos</th><th>Capacidade</th><th>Vagas Disponíveis</th><th>Ocupação</th></tr></thead>
+  <table><thead><tr><th>Escola</th><th>Região</th><th>Manhã</th><th>Tarde</th><th>Integral</th><th>Classes</th><th>Alunos</th><th>Capacidade</th><th>Vagas registradas</th><th>Ocupação</th></tr></thead>
   <tbody id="stageSchoolTable"></tbody></table>
 </div>
 </section>
@@ -356,15 +359,15 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
   <div class="card"><h3>Alunos por Região</h3><div id="regionStudentsChart" class="region-chart"></div></div>
   <div class="card"><h3>Classes por Região</h3><div id="regionClassesChart" class="region-chart"></div></div>
 </div>
-<div class="card table" style="margin-top:10px"><table><thead><tr><th>Região</th><th>Escolas</th><th>Classes</th><th>Alunos</th><th>Capacidade</th><th>Vagas Disponíveis</th><th>Ocupação</th></tr></thead><tbody id="regionTable"></tbody></table></div></section>
+<div class="card table" style="margin-top:10px"><table><thead><tr><th>Região</th><th>Escolas</th><th>Classes</th><th>Alunos</th><th>Capacidade</th><th>Vagas registradas</th><th>Ocupação</th></tr></thead><tbody id="regionTable"></tbody></table></div></section>
 
-<section class="page" id="period"><div class="head"><h2>Períodos</h2><p class="muted">Comparação entre os períodos da rede.</p></div>
+<section class="page" id="period"><div class="head"><h2>Matrículas por Período</h2><p class="muted">Distribuição agregada de alunos e classes nos períodos da rede.</p></div>
 <div class="kpis period-kpis" id="periodKpis"></div>
 <div class="region-charts period-main-charts">
   <div class="card"><h3>Alunos por Período</h3><div id="periodStudentsChart" class="period-donut-layout"></div></div>
   <div class="card period-stage-card"><h3>Alunos por Etapa e Período</h3><div class="period-legend"><span><i class="period-dot morning"></i>Manhã</span><span><i class="period-dot afternoon"></i>Tarde</span><span><i class="period-dot fulltime"></i>Integral</span></div><div id="periodStageChart"></div></div>
 </div>
-<div class="card table period-table-card"><table><thead><tr><th>Período</th><th>Escolas</th><th>Classes</th><th>Alunos</th><th>Capacidade</th><th>Vagas Disponíveis</th><th>Ocupação</th></tr></thead><tbody id="periodTable"></tbody></table></div></section>
+<div class="card table period-table-card"><table><thead><tr><th>Período</th><th>Escolas</th><th>Classes</th><th>Alunos</th><th>Capacidade</th><th>Vagas registradas</th><th>Ocupação</th></tr></thead><tbody id="periodTable"></tbody></table></div></section>
 
 <section class="page" id="fulltime">
 <div class="head"><h2>Tempo Integral</h2><p class="muted">Acompanhamento das matrículas e da oferta de ensino em tempo integral na rede.</p></div>
@@ -378,14 +381,16 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
 </section>
 
 <section class="page" id="vacancies">
-<div class="head"><h2>Vagas</h2><p class="muted">Consulta das vagas disponíveis registradas na base de dados, conforme o mapa individual.</p></div>
+<div class="head"><h2>Vagas Registradas por Unidade</h2><p class="muted">Quantitativos consolidados por escola, etapa e período, sujeitos à confirmação pelo setor responsável.</p></div>
 <div class="kpis vacancy-kpis" id="vacancyKpis"></div>
 <div class="grid vacancy-charts" style="grid-template-columns:1fr 1fr;margin-bottom:10px">
-  <div class="card"><h3>Vagas por Etapa</h3><div id="vacancyByStage"></div></div>
-  <div class="card"><h3>Vagas por Região</h3><div id="vacancyByRegion"></div></div>
+  <div class="card"><h3>Vagas Registradas por Etapa</h3><div id="vacancyByStage"></div></div>
+  <div class="card"><h3>Vagas Registradas por Região</h3><div id="vacancyByRegion"></div></div>
 </div>
 <div class="card table" style="margin-top:10px">
-<table><thead><tr><th>Escola</th><th>Região</th><th>Etapa</th><th>Período</th><th>Turma</th><th>Nº Classe</th><th>Alunos</th><th>Capacidade</th><th>Vagas Disponíveis</th></tr></thead><tbody id="vacancyTable"></tbody></table></div>
+  <h3>Vagas registradas por escola, etapa e período</h3>
+  <table><thead><tr><th>Unidade escolar</th><th>Região</th><th>Etapa</th><th>Período</th><th>Classes</th><th>Alunos</th><th>Vagas registradas</th></tr></thead><tbody id="vacancyTable"></tbody></table>
+</div>
 </section>
 
 <section class="page" id="contacts"> <div class="card" style="padding:0;overflow:hidden">
@@ -700,18 +705,20 @@ function vagasTurma(d){
  return Math.max(0, num(d['Vagas Disp.']));
 }
 function metrics(a){
- let al=a.reduce((s,d)=>s+num(d.Alunos),0),cap=a.reduce((s,d)=>s+num(d.Capacidade),0);
- let cl=a.filter(isRealClass).length;
- let sa=a.reduce((s,d)=>s+vagasTurma(d),0);
- return {al,cap,cl,es:new Set(a.map(d=>d.Escola)).size,sa,oc:cap?al/cap*100:0};
+ const rows=uniqueClassRows(a);
+ const al=rows.reduce((s,d)=>s+num(d.Alunos),0);
+ const cap=rows.reduce((s,d)=>s+num(d.Capacidade),0);
+ const cl=rows.length;
+ const sa=rows.reduce((s,d)=>s+vagasTurma(d),0);
+ return {al,cap,cl,es:new Set(rows.map(d=>d.Escola)).size,sa,oc:cap?al/cap*100:0};
 }
 function group(a,k){
  const g={};
- a.forEach(d=>{
+ uniqueClassRows(a).forEach(d=>{
    const x=(k==='Etapa'?normalizeEtapa(d[k]):k==='Período'?normalizePeriodo(d[k]):(d[k]||'Não informado'));
    g[x]??={al:0,cap:0,vagas:0,cl:0,es:new Set()};
    g[x].al+=num(d.Alunos);g[x].cap+=num(d.Capacidade);g[x].vagas+=vagasTurma(d);
-   if(isRealClass(d)) g[x].cl+=1;
+   g[x].cl+=1;
    g[x].es.add(d.Escola);
  });
  return g;
@@ -726,7 +733,7 @@ function summary(g, order){
  }).join('');
 }
 function overview(){
- const a=filtered(),m=metrics(a);
+ const a=uniqueClassRows(filtered()),m=metrics(a);
  $('kpis').innerHTML=[
   ['👥','Nº de Alunos',n(m.al)],['📚','Nº de Classes',n(m.cl)],['🏫','Capacidade Total',n(m.cap)],['%','Ocupação',m.oc.toFixed(1).replace('.',',')+'%']
  ].map(x=>`<div class="kpi"><small>${x[0]} ${x[1]}</small><strong>${x[2]}</strong></div>`).join('');
@@ -734,7 +741,7 @@ function overview(){
  const ordemEtapas=['Fase 1','Fase 2','1º Ano','2º Ano','3º Ano','4º Ano','5º Ano'];
  $('stages').innerHTML=ordemEtapas.filter(k=>sg[k]).map(k=>[k,sg[k]]).map(([k,v])=>`<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v.al/mx*100,1)}%"></div><b>${n(v.al)}</b></div>`).join('');
  const ocup=Math.max(0,Math.min(100,m.oc)); const dispon=Math.max(0,100-ocup);
-  $('capacity').innerHTML=`<div class="capacity-wrap"><div class="donut" style="--occupied:${ocup}"><div class="donut-center">${ocup.toFixed(1).replace('.',',')}%<span>taxa de ocupação</span></div></div><div class="capacity-legend"><div class="capacity-item"><span class="capacity-dot blue"></span><div><small>Alunos (ocupada)</small><b>${n(m.al)}</b><small>${ocup.toFixed(1).replace('.',',')}% da capacidade</small></div></div><div class="capacity-item"><span class="capacity-dot green"></span><div><small>Vagas disponíveis</small><b>${n(m.sa)}</b><small>${dispon.toFixed(1).replace('.',',')}% da capacidade</small></div></div><div class="capacity-item"><span class="capacity-dot gray"></span><div><small>Capacidade total</small><b>${n(m.cap)}</b></div></div></div></div>`;
+  $('capacity').innerHTML=`<div class="capacity-wrap"><div class="donut" style="--occupied:${ocup}"><div class="donut-center">${ocup.toFixed(1).replace('.',',')}%<span>taxa de ocupação</span></div></div><div class="capacity-legend"><div class="capacity-item"><span class="capacity-dot blue"></span><div><small>Alunos matriculados</small><b>${n(m.al)}</b><small>${ocup.toFixed(1).replace('.',',')}% da capacidade cadastrada</small></div></div><div class="capacity-item"><span class="capacity-dot gray"></span><div><small>Capacidade cadastrada</small><b>${n(m.cap)}</b></div></div></div></div>`;
  const rg=group(a,'Região'),rm=Math.max(...Object.values(rg).map(x=>x.al),1);
  const nomesRegiao={'1':'Norte','2':'Sul','3':'Leste','4':'Oeste','5':'Centro','Norte':'Norte','Sul':'Sul','Leste':'Leste','Oeste':'Oeste','Centro':'Centro'};
  $('regions').innerHTML=Object.entries(rg)
@@ -766,43 +773,53 @@ function school(){
 }
 function renderSchoolDetail(){
  const selected=$('schoolSelect').value;
- const zeroKpis=[['👥','Nº de Alunos','0'],['📚','Nº de Classes','0'],['🏫','Capacidade Total','0'],['↕','Vagas Disponíveis','0'],['%','Ocupação','0,0%']];
+ const zeroKpis=[['👥','Nº de Alunos','0'],['📚','Nº de Classes','0'],['🏫','Capacidade Total','0'],['↕','Vagas registradas','0'],['%','Ocupação','0,0%']];
  if(!selected){
    $('schoolKpis').innerHTML=zeroKpis.map(x=>`<div class="kpi"><small>${x[0]} ${x[1]}</small><strong>${x[2]}</strong></div>`).join('');
-   const msg='<div class="empty-state" style="padding:12px 10px;text-align:center;color:#718096">Selecione uma escola para visualizar os dados.</div>';
-   $('schoolSummaryTitle').textContent='Selecione uma escola';
+   const msg='<div class="empty-state" style="padding:12px 10px;text-align:center;color:#718096">Selecione uma unidade escolar para visualizar os indicadores.</div>';
+   $('schoolSummaryTitle').textContent='Selecione uma unidade escolar';
    ['schoolStages','schoolClassesByStage','schoolVacanciesByStage','schoolPeriods','schoolSummary'].forEach(id=>$(id).innerHTML=msg);
-   $('schoolDetailTable').innerHTML=`<tr><td colspan="7" style="text-align:center;padding:20px;color:#718096">Selecione uma escola para consultar as classes.</td></tr>`;
-   $('schoolDetailTable').innerHTML=`<tr><td colspan="7" style="text-align:center;padding:20px;color:#718096">Selecione uma escola para consultar as classes.</td></tr>`;
+   $('schoolDetailTable').innerHTML='<tr><td colspan="7" style="text-align:center;padding:20px;color:#718096">Selecione uma unidade escolar para consultar os indicadores agregados.</td></tr>';
    return;
  }
- const a=filtered().filter(d=>String(d.Escola)===String(selected));
+ const a=uniqueClassRows(filtered().filter(d=>String(d.Escola)===String(selected)));
  $('schoolSummaryTitle').textContent=selected;
  const m=metrics(a);
- // Na página Escolas, a capacidade ajustada considera os alunos matriculados
- // mais as vagas oficiais já calculadas na coluna Vagas Disp.
- const capacidadeAjustada=m.al+m.sa;
- const ocupacaoAjustada=capacidadeAjustada ? m.al/capacidadeAjustada*100 : 0;
  $('schoolKpis').innerHTML=[
-   ['👥','Nº de Alunos',n(m.al)],['📚','Nº de Classes',n(m.cl)],['🏫','Capacidade Total',n(capacidadeAjustada)],['↕','Vagas Disponíveis',n(m.sa)],['%','Ocupação',ocupacaoAjustada.toFixed(1).replace('.',',')+'%']
+   ['👥','Nº de Alunos',n(m.al)],
+   ['📚','Nº de Classes',n(m.cl)],
+   ['🏫','Capacidade cadastrada',n(m.cap)],
+   ['↕','Vagas registradas',n(m.sa)],
+   ['%','Ocupação',m.oc.toFixed(1).replace('.',',')+'%']
  ].map(x=>`<div class="kpi"><small>${x[0]} ${x[1]}</small><strong>${x[2]}</strong></div>`).join('');
- const sg=group(a,'Etapa'), mx=Math.max(...Object.values(sg).map(x=>x.al),1);
+ const sg=group(a,'Etapa'),mx=Math.max(...Object.values(sg).map(x=>x.al),1);
  const ordemEtapas=['Fase 1','Fase 2','1º Ano','2º Ano','3º Ano','4º Ano','5º Ano'];
- $('schoolStages').innerHTML=ordemEtapas.filter(k=>sg[k]).map(k=>{const v=sg[k];return `<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v.al/mx*100,1)}%"></div><b>${n(v.al)}</b></div>`;}).join('')||'<div class="muted">Não há dados para esta escola com os filtros selecionados.</div>';
+ $('schoolStages').innerHTML=ordemEtapas.filter(k=>sg[k]).map(k=>{const v=sg[k];return `<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v.al/mx*100,1)}%"></div><b>${n(v.al)}</b></div>`;}).join('')||'<div class="muted">Não há dados para esta unidade com os filtros selecionados.</div>';
  const classesMax=Math.max(...Object.values(sg).map(x=>x.cl),1);
- $('schoolClassesByStage').innerHTML=ordemEtapas.filter(k=>sg[k]).map(k=>{const v=sg[k];return `<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v.cl/classesMax*100,1)}%"></div><b>${n(v.cl)}</b></div>`;}).join('')||'<div class="muted">Não há classes para esta escola com os filtros selecionados.</div>';
+ $('schoolClassesByStage').innerHTML=ordemEtapas.filter(k=>sg[k]).map(k=>{const v=sg[k];return `<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v.cl/classesMax*100,1)}%"></div><b>${n(v.cl)}</b></div>`;}).join('')||'<div class="muted">Não há classes para esta unidade com os filtros selecionados.</div>';
  const vMax=Math.max(...Object.values(sg).map(x=>x.vagas),1);
- const etapasComVagas=ordemEtapas.filter(k=>sg[k]).concat(Object.keys(sg).filter(k=>!ordemEtapas.includes(k)).sort((x,y)=>x.localeCompare(y,'pt-BR')));
- $('schoolVacanciesByStage').innerHTML=etapasComVagas.map(k=>{const v=sg[k];return `<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v.vagas/vMax*100,1)}%"></div><b>${n(v.vagas)}</b></div>`;}).join('')||'<div class="muted">Não há vagas registradas para esta escola com os filtros selecionados.</div>';
- const pg=group(a,'Período'), pmx=Math.max(...Object.values(pg).map(x=>x.al),1);
- $('schoolPeriods').innerHTML=Object.entries(pg).sort((x,y)=>y[1].al-x[1].al).map(([k,v])=>`<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v.al/pmx*100,1)}%"></div><b>${n(v.al)}</b></div>`).join('')||'<div class="muted">Não há dados para esta escola com os filtros selecionados.</div>';
- const regioes=[...new Set(a.map(d=>String(d['Região']||'').trim()).filter(Boolean))];
- const regiao=regioes.length?regioes.map(r=>nomesRegiao[String(r)]||r).join(', '):'Não informado';
- $('schoolSummary').innerHTML=`<div class="school-summary-item"><div class="muted">Região</div><div style="font-size:15px;font-weight:bold;margin-top:2px">${esc(regiao)}</div></div><div class="school-summary-item"><div class="muted">Períodos</div><div style="margin-top:3px">${Object.keys(pg).map(k=>`<span class="badge">${esc(k)}</span>`).join('')||'—'}</div></div><div class="school-summary-item"><div class="muted">Etapas</div><div style="margin-top:3px">${ordemEtapas.filter(k=>sg[k]).map(k=>`<span class="badge">${esc(k)}</span>`).join('')||'—'}</div></div>`;
- const classes=a.filter(isRealClass);
- const q=($('schoolSearch').value||'').trim().toLocaleLowerCase('pt-BR');
- const classesVisiveis=classes.filter(d=>!q||[normalizeEtapa(d.Etapa),normalizePeriodo(d['Período']),d.Turma,d['Nº Classe']].some(x=>String(x||'').toLocaleLowerCase('pt-BR').includes(q)));
- $('schoolDetailTable').innerHTML=classesVisiveis.map(d=>`<tr><td>${esc(normalizeEtapa(d.Etapa))}</td><td>${esc(normalizePeriodo(d['Período']))}</td><td>${esc(d.Turma)}</td><td>${esc(d['Nº Classe'])}</td><td class="num">${n(d.Alunos)}</td><td class="num">${n(d.Capacidade)}</td><td class="num">${n(vagasTurma(d))}</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:20px;color:#718096">Nenhuma classe encontrada com os filtros selecionados.</td></tr>'; 
+ $('schoolVacanciesByStage').innerHTML=ordemEtapas.filter(k=>sg[k]).map(k=>{const v=sg[k];return `<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v.vagas/vMax*100,1)}%"></div><b>${n(v.vagas)}</b></div>`;}).join('')||'<div class="muted">Não há vagas registradas para esta unidade com os filtros selecionados.</div>';
+ const pg=group(a,'Período'),pmx=Math.max(...Object.values(pg).map(x=>x.al),1);
+ $('schoolPeriods').innerHTML=Object.entries(pg).sort((x,y)=>y[1].al-x[1].al).map(([k,v])=>`<div class="barrow"><span title="${esc(k)}">${esc(k)}</span><div class="bar" style="width:${Math.max(v.al/pmx*100,1)}%"></div><b>${n(v.al)}</b></div>`).join('')||'<div class="muted">Não há dados para esta unidade com os filtros selecionados.</div>';
+ const regioes=[...new Set(a.map(d=>nomesRegiao[String(d['Região'])]||String(d['Região']||'').trim()).filter(Boolean))];
+ const regiao=regioes.length?regioes.join(', '):'Não informado';
+ const etapas=ordemEtapas.filter(k=>sg[k]);
+ $('schoolSummary').innerHTML=`<div class="school-summary-item"><div class="muted">Região</div><div style="font-size:15px;font-weight:bold;margin-top:2px">${esc(regiao)}</div></div><div class="school-summary-item"><div class="muted">Períodos</div><div style="margin-top:3px">${Object.keys(pg).map(k=>`<span class="badge">${esc(k)}</span>`).join('')||'—'}</div></div><div class="school-summary-item"><div class="muted">Etapas</div><div style="margin-top:3px">${etapas.map(k=>`<span class="badge">${esc(k)}</span>`).join('')||'—'}</div></div>`;
+ const grouped={};
+ a.forEach(d=>{
+   const etapa=normalizeEtapa(d.Etapa)||'Não informada';
+   const periodo=normalizePeriodo(d['Período'])||'Não informado';
+   const key=etapa+'|'+periodo;
+   grouped[key]??={etapa,periodo,classes:0,students:0,capacity:0,vacancies:0};
+   grouped[key].classes++;grouped[key].students+=num(d.Alunos);grouped[key].capacity+=num(d.Capacidade);grouped[key].vacancies+=vagasTurma(d);
+ });
+ const query=String($('schoolSearch').value||'').trim().toLocaleLowerCase('pt-BR');
+ const rows=Object.values(grouped).filter(q=>(q.etapa+' '+q.periodo).toLocaleLowerCase('pt-BR').includes(query))
+   .sort((x,y)=>ordemEtapas.indexOf(x.etapa)-ordemEtapas.indexOf(y.etapa)||x.periodo.localeCompare(y.periodo,'pt-BR'));
+ $('schoolDetailTable').innerHTML=rows.length?rows.map(q=>{
+   const occ=q.capacity?q.students/q.capacity*100:0;
+   return `<tr><td>${esc(q.etapa)}</td><td>${esc(q.periodo)}</td><td class="num">${n(q.classes)}</td><td class="num">${n(q.students)}</td><td class="num">${n(q.capacity)}</td><td class="num">${n(q.vacancies)}</td><td class="num">${occ.toFixed(1).replace('.',',')}%</td></tr>`;
+ }).join(''):'<tr><td colspan="7" style="text-align:center;padding:20px;color:#718096">Nenhum agrupamento encontrado para os filtros selecionados.</td></tr>';
 }
 function stage(){
  renderStageDetail();
@@ -810,14 +827,14 @@ function stage(){
 
 function renderStageDetail(){
  // Usa exclusivamente os filtros globais do topo, sem um segundo filtro de etapa.
- const a=filtered();
+ const a=uniqueClassRows(filtered());
  const m=metrics(a);
 
  $('stageKpis').innerHTML=[
    ['👥','Nº de Alunos',n(m.al)],
    ['📚','Nº de Classes',n(m.cl)],
    ['🏫','Capacidade',n(m.cap)],
-   ['↕','Vagas Disponíveis',n(m.sa)],
+   ['↕','Vagas registradas',n(m.sa)],
    ['%','Ocupação',m.oc.toFixed(1).replace('.',',')+'%']
  ].map(x=>`<div class="kpi"><small>${x[0]} ${x[1]}</small><strong>${x[2]}</strong></div>`).join('');
 
@@ -892,9 +909,9 @@ function classIndicators(){
   $('classKpis').innerHTML=[
     ['📚','Total de Classes',n(total)],
     ['👥','Média de Alunos por Classe',total?(students/total).toFixed(1).replace('.',','):'0,0'],
-    ['↕','Classes com Vagas',n(withVacancies)],
+    ['↕','Classes com vagas registradas',n(withVacancies)],
     ['⚠','Próximas do Limite',n(nearLimit)],
-    ['🏫','Vagas Disponíveis',n(vacancies)]
+    ['🏫','Vagas registradas',n(vacancies)]
   ].map(x=>'<div class="kpi"><small>'+x[0]+' '+x[1]+'</small><strong>'+x[2]+'</strong></div>').join('');
   const stages=['Fase 1','Fase 2','1º Ano','2º Ano','3º Ano','4º Ano','5º Ano'];
   const stageCounts=Object.fromEntries(stages.map(x=>[x,0]));
@@ -968,7 +985,7 @@ async function renderTerritoryMap(){
     ['📚','Classes no Filtro',n(totalClasses)],
     ['🏫','Escolas com Classes',n(list.length)],
     ['👥','Alunos',n(filteredRows.reduce((s,d)=>s+num(d.Alunos),0))],
-    ['↕','Vagas Disponíveis',n(filteredRows.reduce((s,d)=>s+vagasTurma(d),0))]
+    ['↕','Vagas registradas',n(filteredRows.reduce((s,d)=>s+vagasTurma(d),0))]
   ].map(x=>'<div class="kpi"><small>'+x[0]+' '+x[1]+'</small><strong>'+x[2]+'</strong></div>').join('');
   if(!list.length){
     if(classesLeafletMap&&classesLeafletMap._schoolLayers){
@@ -1013,7 +1030,7 @@ async function renderTerritoryMap(){
   matched.forEach(({q,coord})=>{
     const color=q.classes>=8?'#e59b35':q.classes>=4?'#2d86d8':'#55c98b';
     const marker=L.circleMarker([coord.lat,coord.lng],{radius:Math.min(8+q.classes*1.2,20),color:'#fff',weight:2,fillColor:color,fillOpacity:.92});
-    const popup='<div class="map-popup-title">'+esc(q.name)+'</div><div class="map-popup-line">Região: '+esc(q.region)+'</div><div class="map-popup-line">Classes: <b>'+n(q.classes)+'</b></div><div class="map-popup-line">Alunos: <b>'+n(q.students)+'</b></div><div class="map-popup-line">Vagas disponíveis: <b>'+n(q.vacancies)+'</b></div>';
+    const popup='<div class="map-popup-title">'+esc(q.name)+'</div><div class="map-popup-line">Região: '+esc(q.region)+'</div><div class="map-popup-line">Classes: <b>'+n(q.classes)+'</b></div><div class="map-popup-line">Alunos: <b>'+n(q.students)+'</b></div><div class="map-popup-line">Vagas registradas: <b>'+n(q.vacancies)+'</b></div>';
     marker.bindPopup(popup).addTo(classesLeafletMap);layers.push(marker);
   });
   classesLeafletMap._schoolLayers=layers;
@@ -1061,7 +1078,7 @@ function region(){
   desenharBarras('regionClassesChart','classes');
 }
 function period(){
- const a=filtered();
+ const a=uniqueClassRows(filtered());
  const periods=['Manhã','Tarde','Integral'];
  const stages=['Fase 1','Fase 2','1º Ano','2º Ano','3º Ano','4º Ano','5º Ano'];
  const totals=Object.fromEntries(periods.map(p=>[p,{al:0,cap:0,vagas:0,cl:0,es:new Set()}]));
@@ -1116,7 +1133,7 @@ function fulltime(){
  const selected={};
  for(const [id,k] of Object.entries(fields)) if(id!=='fper') selected[k]=$(id).value;
  const a=DATA.filter(d=>normalizePeriodo(d['Período'])==='Integral' && Object.entries(selected).every(([k,v])=>!v || filterValue(d,k)===v));
- const valid=a.filter(isRealClass);
+ const valid=uniqueClassRows(a.filter(isRealClass));
  const m=metrics(valid);
  $('fulltimeKpis').innerHTML=[
   ['👥','Alunos em Tempo Integral',n(m.al)],
@@ -1167,10 +1184,10 @@ function dataPage(){
  $('dataTable').innerHTML=fs.map(f=>{let p=a.filter(d=>d[f]!=null&&d[f]!=='').length;return `<tr><td>${f}</td><td>${n(p)}</td><td>${n(a.length-p)}</td></tr>`}).join('');
 }
 function vacancies(){
- const base=filtered().map(d=>({...d,_v:vagasTurma(d)}));
- const a=base.filter(d=>d._v>0).sort((x,y)=>y._v-x._v);
+ const base=uniqueClassRows(filtered()).map(d=>({...d,_v:vagasTurma(d)}));
+ const a=base.filter(d=>d._v>0);
  const total=a.reduce((sum,d)=>sum+d._v,0);
- $('vacancyKpis').innerHTML=[['↕','Vagas Disponíveis',n(total)],['%','Ocupação',metrics(base).oc.toFixed(1).replace('.',',')+'%']].map(x=>`<div class="kpi"><small>${x[0]} ${x[1]}</small><strong>${x[2]}</strong></div>`).join('');
+ $('vacancyKpis').innerHTML=[['↕','Vagas registradas',n(total)],['%','Ocupação',metrics(base).oc.toFixed(1).replace('.',',')+'%']].map(x=>`<div class="kpi"><small>${x[0]} ${x[1]}</small><strong>${x[2]}</strong></div>`).join('');
  const ordemEtapas=['Fase 1','Fase 2','1º Ano','2º Ano','3º Ano','4º Ano','5º Ano'];
  // Inicializa todas as etapas para que continuem visíveis mesmo quando o total for zero.
  const etapaTotals=Object.fromEntries(ordemEtapas.map(e=>[e,0]));
@@ -1184,7 +1201,16 @@ function vacancies(){
  };
  draw('vacancyByStage',etapaTotals,ordemEtapas);
  draw('vacancyByRegion',regionTotals);
- $('vacancyTable').innerHTML=a.slice(0,1000).map(d=>`<tr><td>${esc(d.Escola)}</td><td>${esc(nomesRegiao[String(d.Região)]||d.Região)}</td><td>${esc(normalizeEtapa(d.Etapa))}</td><td>${esc(normalizePeriodo(d['Período']))}</td><td>${esc(d.Turma)}</td><td>${esc(d['Nº Classe'])}</td><td class="num">${n(d.Alunos)}</td><td class="num">${n(d.Capacidade)}</td><td class="num">${n(d._v)}</td></tr>`).join('');
+ const grouped={};
+ a.forEach(d=>{
+   const school=String(d.Escola||'Não informada');
+   const stage=normalizeEtapa(d.Etapa)||'Não informada';
+   const period=normalizePeriodo(d['Período'])||'Não informado';
+   const key=[school,stage,period].join('|');
+   grouped[key]??={school,region:nomesRegiao[String(d.Região)]||String(d.Região||'—'),stage,period,classes:0,students:0,vacancies:0};
+   const q=grouped[key];q.classes++;q.students+=num(d.Alunos);q.vacancies+=d._v;
+ });
+ $('vacancyTable').innerHTML=Object.values(grouped).sort((x,y)=>x.school.localeCompare(y.school,'pt-BR')||x.stage.localeCompare(y.stage,'pt-BR')||x.period.localeCompare(y.period,'pt-BR')).map(q=>`<tr><td>${esc(q.school)}</td><td>${esc(q.region)}</td><td>${esc(q.stage)}</td><td>${esc(q.period)}</td><td class="num">${n(q.classes)}</td><td class="num">${n(q.students)}</td><td class="num">${n(q.vacancies)}</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:20px;color:#718096">Nenhuma vaga registrada para os filtros selecionados.</td></tr>';
 }
 function render(p){if(p==='overview')overview();if(p==='school')school();if(p==='classes')classIndicators();if(p==='territoryMap')renderTerritoryMap();if(p==='stage')stage();if(p==='region')region();if(p==='period')period();if(p==='fulltime')fulltime();if(p==='vacancies')vacancies();if(p==='data')dataPage();}
 const closeMobileMenu=()=>{document.body.classList.remove('mobile-menu-open');$('mobileMenuToggle').setAttribute('aria-expanded','false');$('mobileMenuToggle').setAttribute('aria-label','Abrir menu');};
