@@ -1202,7 +1202,7 @@ function vacancies(){
  draw('vacancyByStage',etapaTotals,ordemEtapas);
  draw('vacancyByRegion',regionTotals);
  const grouped={};
- a.forEach(d=>{
+ base.forEach(d=>{
    const school=String(d.Escola||'Não informada');
    const stage=normalizeEtapa(d.Etapa)||'Não informada';
    const period=normalizePeriodo(d['Período'])||'Não informado';
