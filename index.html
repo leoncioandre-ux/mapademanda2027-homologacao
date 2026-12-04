@@ -260,7 +260,7 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
 <button class="clear" id="clear" title="Remove todos os filtros selecionados" aria-label="Limpar todos os filtros">↺ <span>Limpar filtros</span></button>
 </div>
 <div class="public-info-notice" role="note">
-  <strong>Sobre as vagas registradas:</strong> os quantitativos são referenciais e refletem os registros disponíveis na base na data da última atualização. A disponibilidade pode mudar e deve ser confirmada com o Setor de Gerenciamento de Receitas da Educação antes de procurar a unidade escolar.
+  <strong>Sobre as vagas registradas:</strong> os quantitativos são referenciais e refletem os registros disponíveis na base consultada. A disponibilidade pode mudar e deve ser confirmada com o Setor de Gerenciamento de Receitas da Educação antes de procurar a unidade escolar.
 </div>
 
 <section class="page active" id="overview">
@@ -389,7 +389,7 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
 </div>
 <div class="card table" style="margin-top:10px">
   <h3>Vagas registradas por escola, etapa e período</h3>
-  <table><thead><tr><th>Unidade escolar</th><th>Região</th><th>Etapa</th><th>Período</th><th>Classes</th><th>Alunos</th><th>Vagas registradas</th></tr></thead><tbody id="vacancyTable"></tbody></table>
+  <table><thead><tr><th>Unidade escolar</th><th>Região</th><th>Etapa</th><th>Período</th><th>Total de classes</th><th>Total de alunos</th><th>Vagas registradas</th></tr></thead><tbody id="vacancyTable"></tbody></table>
 </div>
 </section>
 
@@ -404,6 +404,7 @@ padding:7px 11px;border-radius:8px;font-size:11px;color:#68798b;box-shadow:0 3px
     <h3>Desenvolvimento</h3>
     <p>O Mapa de Demanda 2027 foi desenvolvido pela equipe do <b>Setor de Gerenciamento de Receitas da Educação</b>, da Secretaria Municipal de Educação de Franca, com a participação de <b>André, Lara, Fernanda e Larissa</b>.</p>
     <p>Os dados apresentados nesta ferramenta são resultado da gestão e escrituração realizadas pelas unidades escolares da Rede Municipal de Ensino no <b>Sistema de Gestão</b>. A ferramenta foi desenvolvida para organizar, consolidar e facilitar a visualização dessas informações, contribuindo para o acompanhamento da demanda e o planejamento da rede municipal de ensino.</p>
+    <p>Os indicadores são apresentados de forma consolidada por unidade escolar, etapa de ensino, período e região. O painel não exibe a composição individual das turmas nem a identificação de salas específicas.</p>
   </div>
   <div class="insight">
     <h3>Alguma sugestão?</h3>
@@ -806,7 +807,7 @@ function renderSchoolDetail(){
  const etapas=ordemEtapas.filter(k=>sg[k]);
  $('schoolSummary').innerHTML=`<div class="school-summary-item"><div class="muted">Região</div><div style="font-size:15px;font-weight:bold;margin-top:2px">${esc(regiao)}</div></div><div class="school-summary-item"><div class="muted">Períodos</div><div style="margin-top:3px">${Object.keys(pg).map(k=>`<span class="badge">${esc(k)}</span>`).join('')||'—'}</div></div><div class="school-summary-item"><div class="muted">Etapas</div><div style="margin-top:3px">${etapas.map(k=>`<span class="badge">${esc(k)}</span>`).join('')||'—'}</div></div>`;
  const grouped={};
- a.forEach(d=>{
+ base.forEach(d=>{
    const etapa=normalizeEtapa(d.Etapa)||'Não informada';
    const periodo=normalizePeriodo(d['Período'])||'Não informado';
    const key=etapa+'|'+periodo;
@@ -1185,15 +1186,14 @@ function dataPage(){
 }
 function vacancies(){
  const base=uniqueClassRows(filtered()).map(d=>({...d,_v:vagasTurma(d)}));
- const a=base.filter(d=>d._v>0);
- const total=a.reduce((sum,d)=>sum+d._v,0);
+ const total=base.reduce((sum,d)=>sum+d._v,0);
  $('vacancyKpis').innerHTML=[['↕','Vagas registradas',n(total)],['%','Ocupação',metrics(base).oc.toFixed(1).replace('.',',')+'%']].map(x=>`<div class="kpi"><small>${x[0]} ${x[1]}</small><strong>${x[2]}</strong></div>`).join('');
  const ordemEtapas=['Fase 1','Fase 2','1º Ano','2º Ano','3º Ano','4º Ano','5º Ano'];
  // Inicializa todas as etapas para que continuem visíveis mesmo quando o total for zero.
  const etapaTotals=Object.fromEntries(ordemEtapas.map(e=>[e,0]));
  base.forEach(d=>{const e=normalizeEtapa(d.Etapa);if(Object.prototype.hasOwnProperty.call(etapaTotals,e)) etapaTotals[e]+=d._v;});
  const regionTotals={};
- a.forEach(d=>{const raw=String(d.Região||'Não informada');const r=nomesRegiao[raw]||raw;regionTotals[r]=(regionTotals[r]||0)+d._v;});
+ base.forEach(d=>{const raw=String(d.Região||'Não informada');const r=nomesRegiao[raw]||raw;regionTotals[r]=(regionTotals[r]||0)+d._v;});
  const draw=(id,totals,orderedLabels=null)=>{
    const entries=orderedLabels ? orderedLabels.map(label=>[label,totals[label]||0]) : Object.entries(totals).sort((x,y)=>y[1]-x[1]);
    const max=Math.max(...entries.map(x=>x[1]),1);
@@ -1210,7 +1210,7 @@ function vacancies(){
    grouped[key]??={school,region:nomesRegiao[String(d.Região)]||String(d.Região||'—'),stage,period,classes:0,students:0,vacancies:0};
    const q=grouped[key];q.classes++;q.students+=num(d.Alunos);q.vacancies+=d._v;
  });
- $('vacancyTable').innerHTML=Object.values(grouped).sort((x,y)=>x.school.localeCompare(y.school,'pt-BR')||x.stage.localeCompare(y.stage,'pt-BR')||x.period.localeCompare(y.period,'pt-BR')).map(q=>`<tr><td>${esc(q.school)}</td><td>${esc(q.region)}</td><td>${esc(q.stage)}</td><td>${esc(q.period)}</td><td class="num">${n(q.classes)}</td><td class="num">${n(q.students)}</td><td class="num">${n(q.vacancies)}</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:20px;color:#718096">Nenhuma vaga registrada para os filtros selecionados.</td></tr>';
+ $('vacancyTable').innerHTML=Object.values(grouped).filter(q=>q.vacancies>0).sort((x,y)=>x.school.localeCompare(y.school,'pt-BR')||x.stage.localeCompare(y.stage,'pt-BR')||x.period.localeCompare(y.period,'pt-BR')).map(q=>`<tr><td>${esc(q.school)}</td><td>${esc(q.region)}</td><td>${esc(q.stage)}</td><td>${esc(q.period)}</td><td class="num">${n(q.classes)}</td><td class="num">${n(q.students)}</td><td class="num">${n(q.vacancies)}</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:20px;color:#718096">Nenhuma vaga registrada para os filtros selecionados.</td></tr>';
 }
 function render(p){if(p==='overview')overview();if(p==='school')school();if(p==='classes')classIndicators();if(p==='territoryMap')renderTerritoryMap();if(p==='stage')stage();if(p==='region')region();if(p==='period')period();if(p==='fulltime')fulltime();if(p==='vacancies')vacancies();if(p==='data')dataPage();}
 const closeMobileMenu=()=>{document.body.classList.remove('mobile-menu-open');$('mobileMenuToggle').setAttribute('aria-expanded','false');$('mobileMenuToggle').setAttribute('aria-label','Abrir menu');};
